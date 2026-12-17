@@ -4,6 +4,22 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>betPawa Pure-% Engine v2.6</title>
+
+<meta name="theme-color" content="#0b0f17">
+<script>
+(function(){
+  var svg='<svg xmlns="http://w3.org" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#0b0f17"/><text x="96" y="122" font-size="96" font-weight="900" font-family="sans-serif" fill="#22c55e" text-anchor="middle">%</text></svg>';
+  var ic='data:image/svg+xml;base64,'+btoa(svg);
+  var m={name:"Pure-% Engine",short_name:"Pure-%",start_url:"./tired.html",display:"standalone",background_color:"#0b0f17",theme_color:"#0b0f17",icons:[{src:ic,sizes:"192x192",type:"image/svg+xml"},{src:ic,sizes:"512x512",type:"image/svg+xml"}]};
+  var l=document.createElement("link");l.rel="manifest";
+  l.href='data:application/manifest+json,'+encodeURIComponent(JSON.stringify(m));
+  document.head.appendChild(l);
+  if("serviceWorker"in navigator){
+    var sw='self.addEventListener("fetch",function(e){e.respondWith(fetch(e.request).catch(function(){return new Response("");}));});';
+    navigator.serviceWorker.register('data:application/javascript,'+encodeURIComponent(sw)).catch(function(){});
+  }
+})();
+</script>
 <style>
 :root{--bg:#0b0f14;--c:#131922;--c2:#19222e;--bd:#253142;--tx:#eef3f8;
 --mu:#8ea0b5;--g:#38bdf8;--a:#f59e0b;--r:#ef4444;--gr:#8ce000}
