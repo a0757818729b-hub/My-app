@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>betPawa Pure-% Engine v2.6</title>
+<style>
+:root{--bg:#0b0f14;--c:#131922;--c2:#19222e;--bd:#253142;--tx:#eef3f8;
+--mu:#8ea0b5;--g:#38bdf8;--a:#f59e0b;--r:#ef4444;--gr:#8ce000}
+*{box-sizing:border-box}
+body{margin:0;font:12px/1.35 system-ui,sans-serif;background:var(--bg);
+color:var(--tx);padding-bottom:36px}
+header{background:#111822;border-bottom:1px solid var(--bd);
+padding:7px 10px;position:sticky;top:0;z-index:20;display:flex;
+justify-content:space-between;align-items:center}
+.brand{font:800 13px system-ui;color:var(--g)}
+.sub{font-size:10px;color:var(--mu)}
+.pill{font:700 10px system-ui;padding:3px 7px;border-radius:99px;
+background:#162838;color:var(--g);border:1px solid #1e4263}
+.cmd{display:flex;gap:4px;padding:5px 8px;background:#0c1118;
+border-bottom:1px solid var(--bd)}
+.cmd input{margin:0;flex:1}.cmd button{width:auto;padding:4px 9px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+padding:5px 8px;background:#0e131a;border-bottom:1px solid var(--bd)}
+.tab{background:var(--c);color:var(--mu);border:1px solid var(--bd);
+padding:6px 2px;border-radius:6px;font:700 11px system-ui}
+.tab.active{background:var(--g);color:#061018;border-color:var(--g)}
+.wrap{padding:8px;max-width:680px;margin:0 auto}
+.pnl{display:none}.pnl.active{display:block}
+.card{background:var(--c);border:1px solid var(--bd);border-radius:8px;
+padding:8px;margin-bottom:7px}
+h3{margin:0 0 5px;font:700 12px system-ui;color:var(--g)}
+label{display:block;font:600 10px system-ui;color:var(--mu);
+margin-bottom:2px}
+input,select,textarea{width:100%;background:var(--c2);color:var(--tx);
+border:1px solid var(--bd);border-radius:5px;padding:5px 6px;
+font-size:12px;margin-bottom:5px;font-family:inherit}
+textarea{min-height:44px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.togs{display:flex;flex-wrap:wrap;gap:4px;margin:2px 0 6px}
+.tog{font:700 10px system-ui;padding:4px 6px;border-radius:5px;
+background:var(--c2);color:var(--mu);border:1px solid var(--bd)}
+.tog.on{background:#122b3d;color:var(--g);border-color:var(--g)}
+.tog.w.on{background:#36250c;color:var(--a);border-color:var(--a)}
+.btn{width:100%;background:var(--g);color:#061018;
+font:800 12px system-ui;border:0;border-radius:6px;padding:8px}
+.bsec{background:var(--c2);color:var(--tx);border:1px solid var(--bd);
+padding:5px 7px;border-radius:5px;font:700 11px system-ui}
+.bdng{background:#38161a;color:#fca5a5;border-color:#7f1d1d}
+.bsm{padding:3px 6px;font-size:10px}
+.item{background:var(--c2);border:1px solid var(--bd);
+border-radius:6px;padding:6px;margin-bottom:5px}
+.top{display:flex;justify-content:space-between;gap:4px}
+.tm{font:800 12px system-ui}
+.mt{font-size:10px;color:var(--mu);margin-top:2px}
+.pk{margin-top:4px;padding:4px 6px;border-radius:4px;
+background:#101720;border-left:3px solid var(--gr);display:flex;
+justify-content:space-between;font-size:11px}
+.bdg{display:inline-block;font:800 9px system-ui;padding:1px 4px;
+border-radius:3px;background:#243244;color:#cbd5e1;margin-right:3px}
+.b1{background:#162c3d;color:var(--g)}
+.b0{background:#2e1f47;color:#d8b4fe}
+.slip{background:#10161f;border:1px solid #1e4263;border-radius:6px;
+padding:7px;margin-top:7px}
+.leg{display:flex;justify-content:space-between;align-items:center;
+gap:5px;font-size:11px;padding:4px 0;
+border-bottom:1px dashed var(--bd)}
+.leg:last-child{border:0}
+.leg.pinned{border-left:2px solid var(--a);padding-left:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;
+margin-bottom:6px}
+.st{background:var(--c2);border:1px solid var(--bd);border-radius:5px;
+padding:4px;text-align:center}
+.st b{display:block;font-size:13px;color:var(--g)}
+.st span{font-size:9px;color:var(--mu)}
+.toast{position:fixed;bottom:14px;left:50%;
+transform:translateX(-50%);background:#162838;color:var(--g);
+border:1px solid var(--g);padding:5px 12px;border-radius:99px;
+font:700 11px system-ui;z-index:200;display:none}
+#pin{position:fixed;inset:0;background:#070a0f;z-index:99;
+display:flex;align-items:center;justify-content:center;padding:12px}
+.pbox{background:var(--c);border:1px solid var(--bd);
+border-radius:10px;padding:14px;width:100%;max-width:265px;
+text-align:center}
+</style>
+</head>
+<body>
+
+<div id="pin"><div class="pbox">
+  <div style="font:800 14px system-ui;color:var(--g)">Pure-% v2.6</div>
+  <div style="font-size:11px;color:var(--mu);margin:4px 0 9px">
+    560 Clubs · 14 Markets · Verified Core</div>
+  <input id="pinIn" type="password" inputmode="numeric"
+    maxlength="6" placeholder="Enter PIN"
+    style="text-align:center;font-size:16px;letter-spacing:3px">
+  <button class="btn" id="unlockBtn">Unlock</button>
+  <div id="pinErr" style="color:var(--r);font-size:11px;
+    margin-top:4px"></div>
+</div></div>
+
+<header>
+  <div><div class="brand">betPawa PURE-% ENGINE</div>
+  <div class="sub" id="hdrSub">560 Pure-% · 0/3 Slips</div></div>
+  <span class="pill" id="eatBadge">EAT --:--</span>
+</header>
+<div class="cmd">
+  <input id="cmdIn" placeholder="Cmd: botd, odds 32, midnight, safe 3">
+  <button class="btn bsm" id="cmdBtn">Run</button>
+</div>
+<div class="tabs">
+  <button class="tab active" id="tb-analyze"
+    data-tab="analyze">1. Analyze</button>
+  <button class="tab" id="tb-pool" data-tab="pool">2. Pool</button>
+  <button class="tab" id="tb-slips" data-tab="slips">3. Slips</button>
+  <button class="tab" id="tb-roster"
+    data-tab="roster">4. Roster</button>
+</div>
+<div class="wrap">
+  <div id="p-analyze" class="pnl active">
+    <div class="card">
+      <h3>API-Football v3 (EAT)</h3>
+      <div class="g3">
+        <div><label>API Key</label>
+        <input id="apiKey" type="password" placeholder="key"></div>
+        <div><label>Date</label>
+        <input id="apiDate" type="date"></div>
+        <div style="display:flex;align-items:end;
+          padding-bottom:5px;gap:3px">
+          <button class="bsec" style="flex:1"
+            id="fetchBtn">Fetch</button>
+          <button class="btn" style="flex:1;padding:5px 3px;
+            font-size:11px" id="scanBtn">Scan</button>
+        </div>
+      </div>
+      <div id="apiList" style="max-height:105px;overflow:auto;
+        font-size:11px;color:var(--mu)"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:4px">
+        <h3 style="margin:0">Quick Paste &amp; Screenshot</h3>
+        <button type="button" class="bsec bsm"
+          id="ocrBtn">📷 Scan Shot</button>
+      </div>
+      <input type="file" id="ocrFile" accept="image/*"
+        style="display:none">
+      <div id="ocrRes" style="font-size:10px;color:var(--a);
+        margin-bottom:4px"></div>
+      <textarea id="qpIn"
+        placeholder="19:30 | Barcelona vs Como | Win + O1.5 | 1.45 | La Liga"></textarea>
+      <div class="g2">
+        <button class="bsec" id="pasteBtn">+ Run Paste</button>
+        <button class="bsec" id="clrPasteBtn">Clear</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Match &amp; betPawa Odds (Floor 1.22)</h3>
+      <div class="g2">
+        <div><label>Home</label>
+        <input id="hTm" placeholder="Barcelona"></div>
+        <div><label>Away</label>
+        <input id="aTm" placeholder="Como"></div>
+      </div>
+      <div id="bPrev" style="font-size:10px;color:var(--g);
+        margin-bottom:4px">Detecting B1–B7 or 0B...</div>
+      <div class="g3">
+        <div><label>League/Cup</label>
+        <input id="lg" placeholder="Serie A"></div>
+        <div><label>EAT KO</label>
+        <input id="ko" type="time" value="18:00"></div>
+        <div><label>Quarter</label><select id="qtr">
+          <option value="Q1">Q1</option>
+          <option value="Q2" selected>Q2</option>
+          <option value="Q3">Q3</option>
+          <option value="Q4">Q4</option>
+        </select></div>
+      </div>
+      <div id="oddsGrid" class="g3"></div>
+      <div class="g2">
+        <div><label>Home L5 (GF-GA)</label>
+        <input id="hL5" placeholder="13-4"></div>
+        <div><label>Away L5 (GF-GA)</label>
+        <input id="aL5" placeholder="5-8"></div>
+      </div>
+      <div class="togs">
+        <button type="button" class="tog" id="tHH">+🔥 H Hot</button>
+        <button type="button" class="tog" id="tHA">+🔥 A Hot</button>
+        <button type="button" class="tog" id="tXI">&lt;60m XI</button>
+        <button type="button" class="tog" id="tCup">Cont. Cup</button>
+        <button type="button" class="tog w" id="tEK">Early KO</button>
+        <button type="button" class="tog w" id="t4H">B4 High</button>
+        <button type="button" class="tog w" id="t4L">B4 Low</button>
+        <button type="button" class="tog w" id="tRt">&lt;72h Rot</button>
+        <button type="button" class="tog w" id="tRn">Rain</button>
+      </div>
+      <button class="btn" id="evalBtn">Run Poisson &amp; Save</button>
+    </div>
+  </div>
+  <div id="p-pool" class="pnl">
+    <div class="stats">
+      <div class="st"><b id="cSel">0</b><span>Today</span></div>
+      <div class="st"><b id="cDay">0/35</b><span>Wk Day</span></div>
+      <div class="st"><b id="cMid">0/20</b><span>Wk Night</span></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:4px">
+        <h3 style="margin:0">Today's Ranked Pool (0–100)</h3>
+        <div style="display:flex;gap:3px">
+          <button class="bsec bsm" id="upBtn">⏱️ Up: OFF</button>
+          <button class="bsec bsm" id="gradeBtn">Grade FT</button>
+          <button class="bsec bsm bdng" id="clrPoolBtn">Clear</button>
+        </div>
+      </div>
+      <div id="selList" style="font-size:11px;color:var(--mu)">
+        None yet.</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:4px">
+        <h3 style="margin:0">Weekly Top 55 (Fri–Thu)</h3>
+        <button class="bsec bsm bdng" id="clrWkBtn">Reset Wk</button>
+      </div>
+      <div id="wkList" style="font-size:11px;color:var(--mu)">
+        Empty this week.</div>
+    </div>
+    <div class="card"><h3>Passed Pool</h3>
+      <div id="pasList" style="font-size:11px;color:var(--mu)">
+        None.</div>
+    </div>
+  </div>
+  <div id="p-slips" class="pnl">
+    <div class="card">
+      <h3>betPawa Slip Builder (15% WHT)</h3>
+      <div class="g3">
+        <div><label>Mode</label><select id="sMode">
+          <option value="safe7">Safe 7.00 (4–6)</option>
+          <option value="botd">Bet of Day (Auto)</option>
+          <option value="mid25">Midnight 2.50</option>
+          <option value="combo">Combo Slip</option>
+          <option value="custom">Custom Odds</option>
+        </select></div>
+        <div><label>Target</label>
+        <input id="cTgt" type="number" step="0.5" value="7.00"></div>
+        <div><label>Stake</label>
+        <input id="stk" type="number" step="1000" value="10000"></div>
+      </div>
+      <div style="font-size:10px;color:var(--mu);margin-bottom:5px">
+        Max 2/lg · Max 1 Early · Max 1 Basket/Tennis ·
+        <b id="capTxt">0/3 slips</b></div>
+      <button class="btn" id="buildBtn">Build betPawa Slip</button>
+      <div id="sOut"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:4px">
+        <h3 style="margin:0">⭐ Weekly Bet of the Day (7-Day)</h3>
+        <button class="bsec bsm" id="botdQuickBtn">+ Auto BOTD</button>
+      </div>
+      <div id="botdList" style="font-size:11px;color:var(--mu)">
+        No Bet of the Day saved yet.</div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;
+        align-items:center;margin-bottom:4px">
+        <h3 style="margin:0">Today's Locked Slips</h3>
+        <button class="bsec bsm" id="clrSetBtn">Clear Settled</button>
+      </div>
+      <div id="logList" style="font-size:11px;color:var(--mu)">
+        No locked slips today.</div>
+    </div>
+  </div>
+  <div id="p-roster" class="pnl">
+    <div class="card">
+      <h3>560 Roster (B1–B7 · B8 Excluded)</h3>
+      <div class="g2">
+        <select id="bFil">
+          <option value="B1">B1 · >=65% Giants (80)</option>
+          <option value="B2">B2 · 54–64.9% (80)</option>
+          <option value="B3">B3 · 42–53.9% (80)</option>
+          <option value="B4">B4 · >=84% O1.5 (80)</option>
+          <option value="B5">B5 · >=78% Feed (80)</option>
+          <option value="B6">B6 · >=58% U2.5 (80)</option>
+          <option value="B7">B7 · >=75% Lower (80)</option>
+        </select>
+        <input id="rSch" placeholder="Search club...">
+      </div>
+      <div id="rSt" style="font-size:10px;color:var(--g);
+        margin-bottom:4px"></div>
+      <div id="rLst" style="font-size:11px;line-height:1.45;
+        max-height:220px;overflow:auto"></div>
+      <div class="g3" style="margin-top:8px">
+        <button class="bsec" id="expBtn">Backup JSON</button>
+        <button class="bsec" id="impBtn">Restore JSON</button>
+        <button class="bsec" id="rstCapBtn">Reset 3-Cap</button>
+      </div>
+      <input type="file" id="impFile" accept=".json,application/json"
+        style="display:none">
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+"use strict";
+var RAW={
+B1:"Barcelona|Real Madrid|Atlético Madrid|Athletic Bilbao|"+
+"Bayern Munich|Borussia Dortmund|Bayer Leverkusen|Inter Milan|"+
+"Napoli|Juventus|Atalanta|Arsenal|Aston Villa|"+
+"Paris Saint-Germain|AS Monaco|FC Porto|Benfica|Sporting CP|"+
+"PSV Eindhoven|Feyenoord|Ajax|Lille|Celtic|Rangers|Club Brugge|"+
+"Union Saint-Gilloise|Bodø/Glimt|Malmö FF|HJK Helsinki|"+
+"The New Saints|KÍ Klaksvík|Slovan Bratislava|Ferencváros|"+
+"Galatasaray|Fenerbahçe|Panathinaikos|Olympiacos|"+
+"Red Star Belgrade|Dinamo Zagreb|Shakhtar Donetsk|"+
+"Ludogorets Razgrad|Sheriff Tiraspol|Qarabag|FCSB|"+
+"Maccabi Tel Aviv|FC Noah|Pyramids FC|Al Ahly SC|"+
+"Mamelodi Sundowns|Orlando Pirates|Espérance de Tunis|Wydad AC|"+
+"FAR Rabat|Young Africans|Simba SC|TP Mazembe|Vipers SC|"+
+"Petro de Luanda|FK Arkadag|Istiklol|Al-Hilal|Al-Nassr|"+
+"Al-Ittihad|Al-Qadsiah|Al-Sadd|Al-Ain|Ulsan HD|"+
+"Johor Darul Ta'zim|Auckland City|Bolívar|River Plate|"+
+"Boca Juniors|Palmeiras|Flamengo|Club América|"+
+"Independiente del Valle|Olimpia Asunción|Colo-Colo|Peñarol|"+
+"Atlético Nacional",
+B2:"Manchester City|Liverpool|Chelsea|Newcastle United|"+
+"Tottenham Hotspur|Villarreal|Real Betis|Real Sociedad|Girona|"+
+"AC Milan|Lazio|AS Roma|Fiorentina|Bologna|RB Leipzig|"+
+"Eintracht Frankfurt|VfB Stuttgart|SC Freiburg|TSG Hoffenheim|"+
+"Marseille|Lyon|OGC Nice|Rennes|RC Lens|Parma|AZ Alkmaar|"+
+"FC Twente|FC Utrecht|SC Braga|Vitória Guimarães|Anderlecht|"+
+"KRC Genk|KAA Gent|Royal Antwerp|Sturm Graz|LASK|Rapid Wien|"+
+"FC Midtjylland|Brøndby IF|FC Nordsjælland|Young Boys|FC Basel|"+
+"Servette FC|Molde FK|Rosenborg|Djurgårdens IF|Hammarby IF|"+
+"Hajduk Split|HNK Rijeka|Partizan Belgrade|CFR Cluj|Lech Poznań|"+
+"Legia Warsaw|Beşiktaş|Trabzonspor|İstanbul Başakşehir|PAOK|"+
+"AEK Athens|Azam FC|Raków Częstochowa|Zamalek|Al Masry|"+
+"USM Alger|CR Belouizdad|Raja Casablanca|RS Berkane|Al-Shabab|"+
+"Al-Ahli Saudi|Al-Duhail|Al-Rayyan|Rivers United|Persepolis|"+
+"Jeonbuk Hyundai Motors|Vissel Kobe|São Paulo|Internacional|"+
+"Racing Club|Cruz Azul|Cerro Porteño|Libertad",
+B3:"Brighton|Brentford|Fulham|Bournemouth|West Ham|"+
+"Crystal Palace|Wolverhampton|Celta Vigo|Osasuna|Rayo Vallecano|"+
+"Sevilla|Espanyol|Sassuolo|Como|Cagliari|Hellas Verona|"+
+"Werder Bremen|Heidenheim|VfL Wolfsburg|"+
+"Borussia Mönchengladbach|Mainz 05|1. FC Köln|Stade Brestois|"+
+"Stade Reims|Toulouse|Auxerre|NEC Nijmegen|Heerenveen|"+
+"Go Ahead Eagles|PEC Zwolle|Fortuna Sittard|Famalicão|"+
+"Moreirense|Santa Clara|Casa Pia|Rio Ave|OH Leuven|"+
+"Standard Liège|KV Mechelen|Cercle Brugge|Westerlo|Hearts|"+
+"Hibernian|Aberdeen|Dundee United|Silkeborg|Viborg|Randers|"+
+"Elfsborg|BK Häcken|St. Gallen|Lausanne-Sport|Winterthur|"+
+"Vojvodina|TSC Bačka Topola|NK Osijek|Zrinjski Mostar|Konyaspor|"+
+"Antalyaspor|OFI Crete|Yokohama F. Marinos|"+
+"Sanfrecce Hiroshima|Kawasaki Frontale|Gamba Osaka|"+
+"Cerezo Osaka|Pohang Steelers|FC Seoul|Gwangju FC|Al-Fateh|"+
+"Al-Ettifaq|Al-Taawoun|Al-Gharafa|Red Bull Bragantino|Bahia|"+
+"Fortaleza|Defensa y Justicia|Pachuca|Toluca|Santos Laguna|"+
+"Cape Town City",
+B4:"Viking FK|SK Brann|Tromsø IL|Fredrikstad|Lillestrøm|"+
+"Sarpsborg 08|Strømsgodset|Odd BK|Kristiansund|IK Sirius|"+
+"IFK Norrköping|AIK|IFK Göteborg|Mjällby AIF|Kalmar FF|"+
+"Brommapojkarna|Halmstads BK|Värnamo|FC Zürich|FC Luzern|"+
+"Grasshoppers|Yverdon-Sport|Austria Wien|Wolfsberger AC|"+
+"Hartberg|Blau-Weiß Linz|SC Cambuur|De Graafschap|"+
+"FC Dordrecht|Roda JC|FC Emmen|FC Eindhoven|Telstar|"+
+"Helmond Sport|Inter Miami|LAFC|Columbus Crew|FC Cincinnati|"+
+"LA Galaxy|Real Salt Lake|Orlando City|Seattle Sounders|"+
+"New York Red Bulls|Houston Dynamo|Botafogo|Grêmio|"+
+"Atlético Mineiro|Cruzeiro|Vasco da Gama|Fluminense|Monterrey|"+
+"Tigres UANL|Chivas Guadalajara|Pumas UNAM|León|Necaxa|"+
+"Vélez Sarsfield|Talleres Córdoba|Estudiantes LP|Lanús|"+
+"Argentinos Juniors|Godoy Cruz|The Strongest|Jubilo Iwata|"+
+"Machida Zelvia|Kashima Antlers|Tokyo Verdy|Urawa Red Diamonds|"+
+"Nagoya Grampus|FC Tokyo|Albirex Niigata|Gangwon FC|Suwon FC|"+
+"Daegu FC|Jeju United|Melbourne City|Sydney FC|"+
+"Central Coast Mariners|Wellington Phoenix|Kuwait SC",
+B5:"Southampton|Ipswich Town|Sunderland|Leeds United|Burnley|"+
+"Sheffield United|West Brom|Norwich City|Almería|"+
+"Real Valladolid|Leganés|Las Palmas|Elche|Levante|"+
+"Racing Santander|Sporting Gijón|Venezia|Cosenza|Lecce|"+
+"Cremonese|Palermo|Bari|Pisa|Spezia|Holstein Kiel|"+
+"FC St. Pauli|VfL Bochum|Darmstadt 98|Hamburger SV|"+
+"Fortuna Düsseldorf|Karlsruher SC|Hertha BSC|Guingamp|Angers|"+
+"Saint-Étienne|Paris FC|Lorient|Metz|Almere City|"+
+"Heracles Almelo|RKC Waalwijk|NAC Breda|Willem II|Excelsior|"+
+"Estrela Amadora|AVS Futebol|Nacional|Farense|Arouca|"+
+"Gil Vicente|Adana Demirspor|Hatayspor|Kayserispor|Rizespor|"+
+"Gaziantep FK|Eyüpspor|Bodrum FK|Samsunspor|Beerschot|"+
+"Kortrijk|Sint-Truiden|Charleroi|Dender|Ross County|"+
+"St Johnstone|Motherwell|St. Mirren|Livingston|Kilmarnock|"+
+"Lyngby|Vejle|Sønderjyske|AaB Aalborg|Panserraikos|Lamia|"+
+"Volos|Athens Kallithea|Levadiakos|Asteras Tripolis|Atromitos",
+B6:"Getafe|Mallorca|Deportivo Alavés|Cádiz|Real Oviedo|"+
+"Tenerife|Burgos CF|Huesca|Empoli|Reggiana|Juve Stabia|"+
+"Salernitana|Frosinone|Brescia|Catanzaro|Modena|Union Berlin|"+
+"FC Augsburg|SV Wehen Wiesbaden|Schalke 04|1. FC Nürnberg|"+
+"Greuther Fürth|Kaiserslautern|Le Havre|Clermont Foot|"+
+"SC Bastia|Caen|Grenoble|Laval|Amiens SC|Everton|"+
+"Nottingham Forest|Luton Town|Millwall|Preston North End|"+
+"Stoke City|Cardiff City|Bristol City|QPR|Sheffield Wednesday|"+
+"Coventry City|Hull City|Blackburn Rovers|Watford|Swansea City|"+
+"Plymouth Argyle|Boavista|Estoril|Vizela|Chaves|Portimonense|"+
+"CD Tondela|CD Mafra|Paços de Ferreira|Sparta Rotterdam|"+
+"Volendam|Vitesse|ADO Den Haag|Eupen|RWDM|Zulte Waregem|"+
+"Lommel|Ayr United|Falkirk|Partick Thistle|Raith Rovers|"+
+"Panetolikos|Ionikos|Belgrano|Banfield|Platense|"+
+"Newell's Old Boys|Atlético Tucumán|Cuiabá|Juventude|Goiás|"+
+"Sekhukhune United|AmaZulu|SuperSport United|Golden Arrows",
+B7:"Leicester City|Wrexham|Stockport County|Mansfield Town|"+
+"Birmingham City|Bolton Wanderers|Peterborough United|Barnsley|"+
+"Lincoln City|Blackpool|Stevenage|Wycombe Wanderers|"+
+"Leyton Orient|Exeter City|Northampton Town|Bristol Rovers|"+
+"Charlton Athletic|Reading|Cambridge United|Shrewsbury Town|"+
+"Burton Albion|Crawley Town|Huddersfield Town|Wigan Athletic|"+
+"MK Dons|Notts County|Barrow|Crewe Alexandra|Doncaster Rovers|"+
+"Bradford City|Salford City|Harrogate Town|Gillingham|Walsall|"+
+"AFC Wimbledon|Grimsby Town|Colchester United|Port Vale|"+
+"Cheltenham Town|Fleetwood Town|Carlisle United|Chesterfield|"+
+"Bromley|Accrington Stanley|Morecambe|Newport County|"+
+"Swindon Town|Tranmere Rovers|Barnet|Solihull Moors|Gateshead|"+
+"FC Halifax Town|Aldershot Town|Oldham Athletic|Rochdale|"+
+"Altrincham|Hartlepool United|Southend United|Eastleigh|"+
+"York City|Maidenhead United|Dagenham & Redbridge|Wealdstone|"+
+"Forest Green Rovers|Sutton United|AFC Fylde|Ebbsfleet United|"+
+"Boston United|Arbroath|Queen's Park|Greenock Morton|"+
+"Airdrieonians|Dunfermline Athletic|Dynamo Dresden|"+
+"Arminia Bielefeld|1860 Munich|Energie Cottbus|FC Ingolstadt|"+
+"MVV Maastricht|TOP Oss"
+};
+var ROSTER={};
+Object.keys(RAW).forEach(function(k){ROSTER[k]=RAW[k].split("|");});
+var LEAKY={"barcelona":1,"bayern munich":1,"borussia dortmund":1,
+"bayer leverkusen":1,"atalanta":1,"as monaco":1,"psv eindhoven":1,
+"feyenoord":1,"ajax":1,"galatasaray":1,"fenerbahce":1,"celtic":1,
+"rangers":1,"bodo/glimt":1,"al-nassr":1};
+var CUP_B1={"manchester city":1,"liverpool":1,"chelsea":1,
+"ac milan":1,"rb leipzig":1};
+var ALS={
+psg:"Paris Saint-Germain","paris saint germain":"Paris Saint-Germain",
+barca:"Barcelona",juve:"Juventus",atleti:"Atlético Madrid",
+atletico:"Atlético Madrid",bilbao:"Athletic Bilbao",
+"man city":"Manchester City","man utd":"Manchester United",
+"manchester utd":"Manchester United",spurs:"Tottenham Hotspur",
+wolves:"Wolverhampton","west ham":"West Ham",
+"nottm forest":"Nottingham Forest","nott forest":"Nottingham Forest",
+"sheff utd":"Sheffield United","sheff wed":"Sheffield Wednesday",
+inter:"Inter Milan",milan:"AC Milan",verona:"Hellas Verona",
+leverkusen:"Bayer Leverkusen",dortmund:"Borussia Dortmund",
+bayern:"Bayern Munich",gladbach:"Borussia Mönchengladbach",
+monchengladbach:"Borussia Mönchengladbach",koln:"1. FC Köln",
+cologne:"1. FC Köln",nurnberg:"1. FC Nürnberg",
+stuttgart:"VfB Stuttgart",freiburg:"SC Freiburg",
+hoffenheim:"TSG Hoffenheim",wolfsburg:"VfL Wolfsburg",
+mainz:"Mainz 05",frankfurt:"Eintracht Frankfurt",
+leipzig:"RB Leipzig","st pauli":"FC St. Pauli",
+monaco:"AS Monaco",brest:"Stade Brestois",reims:"Stade Reims",
+"st etienne":"Saint-Étienne",sporting:"Sporting CP",
+"sporting lisbon":"Sporting CP",porto:"FC Porto",
+guimaraes:"Vitória Guimarães",psv:"PSV Eindhoven",
+az:"AZ Alkmaar",twente:"FC Twente",utrecht:"FC Utrecht",
+nijmegen:"NEC Nijmegen","union sg":"Union Saint-Gilloise",
+"saint gilloise":"Union Saint-Gilloise",
+"crvena zvezda":"Red Star Belgrade","red star":"Red Star Belgrade",
+bodo:"Bodø/Glimt","bodo glimt":"Bodø/Glimt",
+malmo:"Malmö FF",copenhagen:"FC Copenhagen",
+"al hilal":"Al-Hilal","al nassr":"Al-Nassr",
+"al ittihad":"Al-Ittihad","al ahli":"Al Ahly SC",
+"al ahli saudi":"Al-Ahli Saudi",sundowns:"Mamelodi Sundowns",
+esperance:"Espérance de Tunis",wydad:"Wydad AC",
+yanga:"Young Africans",simba:"Simba SC",mazembe:"TP Mazembe",
+vipers:"Vipers SC",petro:"Petro de Luanda",
+river:"River Plate",boca:"Boca Juniors",
+"ind del valle":"Independiente del Valle",
+"atletico mg":"Atlético Mineiro","atl mineiro":"Atlético Mineiro",
+"athletico pr":"Athletico Paranaense",
+america:"Club América",chivas:"Chivas Guadalajara"
+};
+var PAR={
+B1:{a:2.25,d:.72,h:1.08,w:.94},B2:{a:2.05,d:1.25,h:1.07,w:.92},
+B3:{a:1.62,d:1.22,h:1.07,w:.91},B4:{a:1.92,d:1.34,h:1.09,w:.92},
+B5:{a:1.18,d:1.56,h:1.05,w:.87},B6:{a:1.08,d:.86,h:1.06,w:.88},
+B7:{a:1.52,d:1.34,h:1.06,w:.90},"0B":{a:1.25,d:1.30,h:1.05,w:.90}
+};
+var ODDS=[
+["o1","1 (Home)","1.45"],["oX","X (Draw)","4.30"],
+["o2","2 (Away)","6.50"],["o1X","1X","1.12"],
+["oX2","X2","2.45"],["oO15","O1.5","1.26"],
+["oO25","O2.5","1.78"],["oU25","U2.5","2.02"],
+["oU35","U3.5","1.36"],["oGG","GG","1.85"],
+["oO15GG","O1.5+GG","2.10"],["oWO15","Win+O1.5","1.65"],
+["oWU35","Win+U3.5","2.05"],["oDCO15","DC+O1.5","1.48"],
+["oDCU35","DC+U3.5","1.52"],["oTO05","Tm O0.5","1.24"],
+["oTO15","Tm O1.5","1.55"],["oHTO05","HT O0.5","1.34"]
+];
+function el(id){return document.getElementById(id);}
+function on(id){return el(id).classList.contains("on");}
+el("oddsGrid").innerHTML=ODDS.map(function(x){
+  return '<div><label>'+x[1]+'</label><input id="'+x[0]+
+    '" type="number" step="0.01" placeholder="'+x[2]+'"></div>';
+}).join("");
+function norm(s){
+  return(s||"").toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g,"")
+    .replace(/[^a-z0-9\s]/g," ")
+    .replace(/\b(fc|sc|cf|ac|afc|club|deportivo|1|04|tsv|vfb|vfl|sv|fk|bk|ik|sk|if)\b/g," ")
+    .replace(/\s+/g," ").trim();
+}
+function isIso(s){
+  return/\b(women|w league|femeni|feminin|frauen|femenino|feminino|femminile|femenil|vrouwen|kvinner|dam|ff|zeny|jong|primavera|youth|reserve|u19|u20|u21|u23|ii|b)\b/.test((s||"").toLowerCase());
+}
+
+var curFixId=null,curSlip=null,pinnedIds={},upcomingOnly=false;
+function toast(m){
+  var e=el("toast");e.textContent=m;e.style.display="block";
+  clearTimeout(toast._t);
+  toast._t=setTimeout(function(){e.style.display="none";},2000);
+}
+function copyTxt(t){
+  if(!t)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(function(){toast("Copied");});
+  }else{
+    var a=document.createElement("textarea");a.value=t;
+    document.body.appendChild(a);a.select();
+    document.execCommand("copy");document.body.removeChild(a);
+    toast("Copied");
+  }
+}
+
+
+function eatNow(){
+  var p={};
+  new Intl.DateTimeFormat("en-GB",{
+    timeZone:"Africa/Kampala",year:"numeric",month:"2-digit",
+    day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false
+  }).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value;});
+  return{date:p.year+"-"+p.month+"-"+p.day,
+    time:p.hour+":"+p.minute,mins:(+p.hour)*60+(+p.minute)};
+}
+function isUp(ko){
+  var a=(ko||"00:00").split(":");
+  return((+a[0])*60+(+a[1]||0))>=eatNow().mins;
+}
+function updEat(){
+  var e=eatNow();el("eatBadge").textContent="EAT "+e.time;
+  el("hdrSub").textContent="560 Pure-% · "+e.date+" · "+
+    getCap()+"/3 Slips";
+}
+function det(raw,lgName){
+  var c=norm(raw);if(!c)return{n:"",b:"0B",b2:null,iso:0};
+  if(isIso(raw)||isIso(lgName||(el("lg")&&el("lg").value)))
+    return{n:raw.trim(),b:"0B",b2:null,iso:1};
+  var m=ALS[c]?norm(ALS[c]):c;
+  var bs=["B1","B2","B3","B4","B5","B6","B7"],i,j,b,t,nt;
+  for(i=0;i<bs.length;i++){b=bs[i];
+    for(j=0;j<ROSTER[b].length;j++){t=ROSTER[b][j];
+      if(norm(t)===m)return{n:t,b:b,
+        b2:b==="B1"&&LEAKY[norm(t)]?"B2":null,iso:0};}}
+  for(i=0;i<bs.length;i++){b=bs[i];
+    for(j=0;j<ROSTER[b].length;j++){t=ROSTER[b][j];nt=norm(t);
+      if(m.length>=4&&(nt.indexOf(m)===0||m.indexOf(nt)===0))
+        return{n:t,b:b,b2:b==="B1"&&LEAKY[nt]?"B2":null,iso:0};}}
+  for(i=0;i<bs.length;i++){b=bs[i];
+    for(j=0;j<ROSTER[b].length;j++){t=ROSTER[b][j];nt=norm(t);
+      if(m.length>=4&&nt.split(/\s+/).indexOf(m)>=0)
+        return{n:t,b:b,b2:b==="B1"&&LEAKY[nt]?"B2":null,iso:0};}}
+  return{n:raw.trim(),b:"0B",b2:null,iso:0};
+}
+function prev(){
+  var h=det(el("hTm").value),a=det(el("aTm").value);
+  var fmt=function(x){
+    return x.n?x.n+" ["+x.b+(x.b2?"+2B:"+x.b2:"")+
+      (x.iso?"·Poisson":"")+"]":"—";
+  };
+  el("bPrev").textContent="Detected: "+fmt(h)+" vs "+fmt(a);
+}
+
+function apiGet(path){
+  var k=el("apiKey").value.trim()||localStorage.getItem("bp_api_key");
+  if(!k)return Promise.reject(new Error("Enter API key first."));
+  var ck="bp_cache_"+path;
+  var hit=JSON.parse(localStorage.getItem(ck)||"null");
+  if(hit&&(Date.now()-hit.t)<21600000)return Promise.resolve(hit.d);
+  var host="https://v3.football."+"api-sports.io";
+  return fetch(host+path,{headers:{"x-apisports-key":k}})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j.errors&&Object.keys(j.errors).length)
+        throw new Error(JSON.stringify(j.errors));
+      localStorage.setItem(ck,
+        JSON.stringify({t:Date.now(),d:j.response||[]}));
+      return j.response||[];
+    });
+}
+function fetchDay(){
+  var d=el("apiDate").value||td();
+  apiGet("/fixtures?date="+d+"&timezone=Africa/Kampala")
+    .then(function(res){
+      window._dayFix=res;var list=el("apiList");list.innerHTML="";
+      if(!res.length){list.textContent="No fixtures.";return;}
+      res.slice(0,80).forEach(function(f,i){
+        var row=document.createElement("div");
+        row.style.cssText="padding:3px 0;border-bottom:1px dashed "+
+          "var(--bd);cursor:pointer";
+        row.innerHTML="<b>"+(f.fixture.date||"").slice(11,16)+
+          "</b> · "+f.teams.home.name+" vs "+f.teams.away.name+
+          ' <span style="color:var(--g)">('+f.league.name+")</span>";
+        row.addEventListener("click",function(){loadFix(i);});
+        list.appendChild(row);
+      });
+    }).catch(function(e){alert(e.message);});
+}
+function loadFix(i){
+  var f=(window._dayFix||[])[i];if(!f)return Promise.resolve();
+  curFixId=f.fixture.id;
+  el("hTm").value=f.teams.home.name;
+  el("aTm").value=f.teams.away.name;
+  el("lg").value=f.league.name;
+  el("ko").value=(f.fixture.date||"").slice(11,16)||"18:00";
+  var rnd=+(f.league.round||"").replace(/\D/g,"");
+  el("qtr").value=rnd<=9?"Q1":rnd<=19?"Q2":rnd<=28?"Q3":"Q4";
+  el("tCup").classList.toggle("on",
+    /champions league|europa|conference|libertadores|sudamericana|concacaf|club world/i.test(f.league.name));
+  var hm=el("ko").value.split(":"),hr=+hm[0],mn=+hm[1];
+  el("tEK").classList.toggle("on",
+    /premier league|la liga|serie a|bundesliga|ligue 1/i
+      .test(f.league.name)&&
+    ((hr===14&&mn>=30)||hr===15||hr===16||(hr===17&&mn<=30)));
+  prev();
+  return Promise.all([
+    apiGet("/fixtures?team="+f.teams.home.id+"&last=5&status=FT"),
+    apiGet("/fixtures?team="+f.teams.away.id+"&last=5&status=FT")
+  ]).then(function(arr){
+    var s5=function(list,tid){
+      var gf=0,ga=0,w=0;
+      list.forEach(function(x){
+        var ih=x.teams.home.id===tid;
+        var g1=ih?x.goals.home:x.goals.away;
+        var g2=ih?x.goals.away:x.goals.home;
+        gf+=g1||0;ga+=g2||0;if(g1>g2)w++;
+      });
+      return{gf:gf,ga:ga,w:w,
+        ts:list[0]?Date.parse(list[0].fixture.date):0};
+    };
+    var hs=s5(arr[0],f.teams.home.id);
+    var as=s5(arr[1],f.teams.away.id);
+    var fTs=Date.parse(f.fixture.date);
+    if(arr[0].length)el("hL5").value=hs.gf+"-"+hs.ga;
+    if(arr[1].length)el("aL5").value=as.gf+"-"+as.ga;
+    var fH=hs.ts&&(fTs-hs.ts)<259200000;
+    var fA=as.ts&&(fTs-as.ts)<259200000;
+    el("tRt").classList.toggle("on",fH||fA);
+    el("tHH").classList.toggle("on",
+      !fH&&hs.w>=4&&hs.gf>=10&&hs.ga<=4);
+    el("tHA").classList.toggle("on",
+      !fA&&as.w>=4&&as.gf>=10&&as.ga<=4);
+    if((fTs-Date.now())<=3900000&&(fTs-Date.now())>-3600000){
+      return apiGet("/fixtures/lineups?fixture="+f.fixture.id)
+        .then(function(lu){
+          el("tXI").classList.toggle("on",lu.length>=2);
+        });
+    }
+  }).catch(function(){});
+}
+function autoScan(){
+  var d=el("apiDate").value||td();
+  var wait=function(ms){return new Promise(function(r){setTimeout(r,ms);});};
+  apiGet("/fixtures?date="+d+"&timezone=Africa/Kampala")
+    .then(function(res){
+            var z0Top=/wsl|women|liga f|frauen|feminine|nwsl|youth|primavera|u21|u20|u19/i;
+      var pool=res.filter(function(f){
+        return f.fixture.status.short==="NS"&&
+          (det(f.teams.home.name,f.league.name).b!=="0B"||
+           det(f.teams.away.name,f.league.name).b!=="0B"||
+           z0Top.test(f.league.name));
+      }).slice(0,8);
+
+      if(!pool.length){
+        alert("No upcoming B1-B7 or top 0B fixtures.");return;
+      }
+      el("apiList").textContent="Scanning "+pool.length+" top games...";
+      var added=0;window._dayFix=res;var chain=Promise.resolve();
+      pool.forEach(function(f,idx){
+        chain=chain.then(function(){
+          el("apiList").textContent="Checking "+(idx+1)+"/"+pool.length+": "+f.teams.home.name;
+          return loadFix(res.indexOf(f));
+        }).then(function(){
+          return wait(400);
+        }).then(function(){
+          return apiGet("/odds?fixture="+f.fixture.id);
+        }).then(function(odRes){
+          var bets=(odRes[0]&&odRes[0].bookmakers&&
+            odRes[0].bookmakers[0]&&odRes[0].bookmakers[0].bets)||[];
+          var getV=function(id,val){
+            var b=bets.find(function(x){return x.id===id;});
+            var v=b&&b.values.find(function(y){
+              return String(y.value)===val;});
+            return v?v.odd:"";
+          };
+          el("o1").value=getV(1,"Home");
+          el("oX").value=getV(1,"Draw");
+          el("o2").value=getV(1,"Away");
+          el("o1X").value=getV(12,"Home/Draw");
+          el("oX2").value=getV(12,"Draw/Away");
+          el("oO15").value=getV(5,"Over 1.5");
+          el("oO25").value=getV(5,"Over 2.5");
+          el("oU25").value=getV(5,"Under 2.5");
+          el("oU35").value=getV(5,"Under 3.5");
+          el("oGG").value=getV(8,"Yes");
+          el("oHTO05").value=getV(6,"Over 0.5");
+          if(det(el("hTm").value).b==="0B"&&
+             det(el("aTm").value).b==="0B")
+            el("tXI").classList.add("on");
+          var bCnt=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+            .filter(function(x){return x.best;}).length;
+          evalMatch(true);
+          if(JSON.parse(localStorage.getItem("bp_m2")||"[]")
+            .filter(function(x){return x.best;}).length>bCnt)added++;
+        }).catch(function(){});
+      });
+      return chain.then(function(){
+        syncWeekly();
+        el("apiList").innerHTML='<b style="color:var(--gr)">Done:</b> '+
+          pool.length+" scanned -> <b>"+added+" qualified</b>.";
+      });
+    }).catch(function(e){alert(e.message);});
+}
+
+function scanShot(file){
+  if(!file)return;
+  var box=el("ocrRes");box.textContent="Loading OCR scanner...";
+  var run=function(){
+    box.textContent="Reading screenshot...";
+    window.Tesseract.recognize(file,"eng").then(function(r){
+      var lines=(r.data.text||"").split(/\r?\n/)
+        .map(function(s){return s.trim();}).filter(Boolean);
+      var out=[],i,vs,od,mk;
+      for(i=0;i<lines.length;i++){
+        if(/\s+vs\s+|\s+v\s+/i.test(lines[i])){
+          vs=lines[i].replace(/[^a-zA-Z0-9\s.-]/g,"").trim();
+          var ctx=(lines[i-1]||"")+" "+lines[i]+" "+
+            (lines[i+1]||"")+" "+(lines[i+2]||"");
+          var om=ctx.match(/\b([1-9]\.\d{2})\b/);
+          od=om?om[1]:"1.45";
+          mk=/gg|btts|yes/i.test(ctx)?"BTTS (GG)":
+            /over 2\.5/i.test(ctx)?"Over 2.5":
+            /under 3\.5/i.test(ctx)?"Under 3.5":
+            /under 2\.5/i.test(ctx)?"Under 2.5":
+            /1x/i.test(ctx)?"1X":/x2/i.test(ctx)?"X2":
+            /away|2/i.test(ctx)?"Away Win 2":
+            /home|1/i.test(ctx)?"Home Win 1":"Over 1.5";
+          out.push(eatNow().time+" | "+vs+" | "+mk+" | "+
+            od+" | General");
+        }
+      }
+      if(!out.length){
+        box.textContent="No 'Home vs Away' match found.";return;
+      }
+      el("qpIn").value=out.join("\n");
+      box.textContent="Extracted "+out.length+" -> verifying...";
+      parsePaste();
+    }).catch(function(){
+      box.textContent="OCR failed. Check internet.";
+    });
+  };
+  if(window.Tesseract){run();return;}
+  var sc=document.createElement("script");
+      sc.src="https://"+"cdn."+"jsdelivr.net/"+
+    "npm/tesseract.js@5/dist/tesseract.min.js";
+
+  sc.onload=run;
+  sc.onerror=function(){box.textContent="OCR load failed.";};
+  document.head.appendChild(sc);
+}
+function saveOtherSport(ko,h,a,mk,od,sp){
+  var okM=/winner|moneyline|handicap|spread|total|over|under|\+1\.5|\+[0-9]|^1$|^2$/i.test(mk);
+  var badM=/quarter|half|set score|2-0|2-1|tie|player|prop/i.test(mk);
+  if(!okM||badM||od<1.22||od>1.65)return 0;
+  var pr=Math.min(0.82,Math.max(0.58,(1/od)*0.96));
+  var rk=Math.min(78,Math.round((pr*68+18)*10)/10);
+  var win=(+ko.split(":")[0]<=5)?"MIDNIGHT":"DAYTIME";
+  var db=JSON.parse(localStorage.getItem("bp_m2")||"[]");
+  var capMap=[10,6,2,8,4,12,12],dow=eatDow();
+  var maxSp=capMap[dow]||6,half=Math.max(1,Math.floor(maxSp/2));
+  var curW=db.filter(function(x){return x.sp&&x.win===win;})
+    .sort(function(x,y){return y.rk-x.rk;});
+  if(curW.length>=half&&rk<=curW[curW.length-1].rk)return 0;
+  var mKey=norm(h)+"__"+norm(a)+"__"+ko;
+  var idx=db.findIndex(function(x){
+    return norm(x.h)+"__"+norm(x.a)+"__"+x.ko===mKey;});
+  var rec={id:String(Date.now())+"_"+
+    Math.random().toString(36).slice(2,6),
+    fid:null,sp:sp,h:h,a:a,hb:sp,ab:"PRO",lg:sp,ko:ko,ek:0,
+    win:win,lh:"-",la:"-",sc:"Whitelisted "+sp+" ("+mk+")",
+    best:{lb:mk,pr:pr,od:od,cb:0},rescue:0,rk:rk,st:"PEND"};
+  if(idx>=0)db[idx]=rec;else db.push(rec);
+  var kept=db.filter(function(x){return x.sp&&x.win===win;})
+    .sort(function(x,y){return y.rk-x.rk;}).slice(0,half);
+  var keepIds={};kept.forEach(function(x){keepIds[x.id]=1;});
+  db=db.filter(function(x){
+    return!x.sp||x.win!==win||keepIds[x.id];});
+  localStorage.setItem("bp_m2",JSON.stringify(db));return 1;
+}
+function parsePaste(){
+  var lines=el("qpIn").value.split(/\r?\n/)
+    .map(function(l){return l.trim();}).filter(Boolean);
+  if(!lines.length){
+    alert("Format: HH:MM | Home vs Away | Market | Odds | League");
+    return;
+  }
+  var ran=0,qual=0;
+  lines.forEach(function(line){
+    var p=line.split("|").map(function(x){return x.trim();});
+    if(p.length<4)return;
+    var ha=p[1].split(/\s+vs\s+|\s+v\s+/i);
+    var h=(ha[0]||"").trim(),a=(ha[1]||"").trim();
+    var od=parseFloat(p[3]);if(!h||!a||!isFinite(od))return;
+    var ko=/^\d{1,2}:\d{2}/.test(p[0])?
+      (p[0].length===4?"0"+p[0]:p[0]):"18:00";
+    var lgRaw=(p[4]||"General").trim(),upLg=lgRaw.toUpperCase();
+    if(upLg==="BASKET"||upLg==="NBA"||upLg==="EUROLEAGUE"||
+       upLg==="TENNIS"||upLg==="ATP"||upLg==="WTA"){
+      var sp=(upLg==="TENNIS"||upLg==="ATP"||upLg==="WTA")?
+        "TENNIS":"BASKET";
+      ran++;if(saveOtherSport(ko,h,a,p[2],od,sp))qual++;return;
+    }
+    ODDS.forEach(function(k){el(k[0]).value="";});
+    el("ko").value=ko;el("hTm").value=h;
+    el("aTm").value=a;el("lg").value=lgRaw;
+    var mk=p[2].toLowerCase();
+    if(/win.*over 1\.5|win.*o1\.5/i.test(mk))el("oWO15").value=od;
+    else if(/win.*under 3\.5|win.*u3\.5/i.test(mk))
+      el("oWU35").value=od;
+    else if(/(1x|x2|dc).*over 1\.5/i.test(mk))
+      el("oDCO15").value=od;
+    else if(/(1x|x2|dc).*under 3\.5/i.test(mk))
+      el("oDCU35").value=od;
+    else if(/over 1\.5.*gg|gg.*over 1\.5/i.test(mk))
+      el("oO15GG").value=od;
+    else if(/btts|gg/i.test(mk))el("oGG").value=od;
+    else if(/over 2\.5/i.test(mk))el("oO25").value=od;
+    else if(/under 2\.5/i.test(mk))el("oU25").value=od;
+    else if(/under 3\.5/i.test(mk))el("oU35").value=od;
+    else if(/1x|home win or draw/i.test(mk))el("o1X").value=od;
+    else if(/x2|away win or draw/i.test(mk))el("oX2").value=od;
+    else if(/away win|win 2/i.test(mk)||mk==="2")el("o2").value=od;
+    else if(/home win|win 1/i.test(mk)||mk==="1")el("o1").value=od;
+    else el("oO15").value=od;
+    var bCnt=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+      .filter(function(x){return x.best;}).length;
+    evalMatch(true);ran++;
+    if(JSON.parse(localStorage.getItem("bp_m2")||"[]")
+      .filter(function(x){return x.best;}).length>bCnt)qual++;
+  });
+  syncWeekly();renPools();
+  toast("Paste: "+ran+" ran -> "+qual+" qualified");
+}
+function l5(s){
+  var p=(s||"").trim().split(/[-:]/);
+  return p.length===2&&isFinite(+p[0])&&isFinite(+p[1])?
+    {f:+p[0]/5,a:+p[1]/5}:null;
+}
+function pmf(k,l){
+  var f=1,i;for(i=2;i<=k;i++)f*=i;
+  return Math.pow(l,k)*Math.exp(-l)/f;
+}
+function topScores(lh,la){
+  var p0=0,p1=0,pO25=0,sc=[],i,j,ph,p,t;
+  for(i=0;i<=5;i++){ph=pmf(i,lh);
+    for(j=0;j<=5;j++){p=ph*pmf(j,la);t=i+j;
+      if(t===0)p0+=p;if(t===1)p1+=p;if(t>=3)pO25+=p;
+      sc.push({s:i+"-"+j,p:Math.round(p*100)});}}
+  sc.sort(function(a,b){return b.p-a.p;});
+  return "🎯 "+sc[0].s+" (~"+sc[0].p+"%) · O1.5 "+
+    Math.round((1-(p0+p1))*100)+"% · U2.5 "+
+    Math.round((1-pO25)*100)+"%";
+}
+function evalMatch(silent){
+  var hr=el("hTm").value.trim(),ar=el("aTm").value.trim();
+  if(!hr||!ar){if(!silent)alert("Enter Home and Away teams.");return;}
+  var H=det(hr),A=det(ar);
+  var lg=(el("lg").value||"General").trim();
+  var ko=el("ko").value||"18:00",qtr=el("qtr").value;
+  var hL=l5(el("hL5").value),aL=l5(el("aL5").value);
+  var pH=Object.assign({},PAR[H.b]),pA=Object.assign({},PAR[A.b]);
+  if(H.b2)pH.d=1.10;if(A.b2)pA.d=1.10;
+  if(on("tCup")){
+    if(CUP_B1[norm(H.n)]){pH.a=2.25;pH.d=.72;}
+    else if(H.b!=="0B")pH.a*=1.06;
+    if(CUP_B1[norm(A.n)]){pA.a=2.25;pA.d=.72;}
+    else if(A.b!=="0B")pA.a*=1.06;
+  }
+  if(hL){pH.a=pH.a*.55+hL.f*.45;pH.d=pH.d*.55+hL.a*.45;}
+  if(aL){pA.a=pA.a*.55+aL.f*.45;pA.d=pA.d*.55+aL.a*.45;}
+  if(H.b==="B1"&&A.b==="B1"&&!(H.b2&&A.b2)){
+    pH.a*=.92;pA.a*=.92;
+  }
+  var lh=(pH.a*pA.d/1.35)*pH.h,la=(pA.a*pH.d/1.35)*pA.w;
+  var z0=H.b==="0B"&&A.b==="0B",ek=on("tEK"),rt=on("tRt");
+  var xi=on("tXI"),b6=H.b==="B6"||A.b==="B6";
+  if(!z0){
+    if(b6){lh*=.82;la*=.82;}
+    if((H.b==="B4"||A.b==="B4")&&on("t4H")){lh*=1.10;la*=1.10;}
+    if((H.b==="B4"||A.b==="B4")&&on("t4L")){lh*=.87;la*=.87;}
+    if(on("tHH")&&qtr!=="Q1")lh*=1.14;
+    if(on("tHA")&&qtr!=="Q1")la*=1.14;
+    if(rt){lh*=.90;la*=.90;}
+    if(on("tRn")){lh*=.88;la*=.88;}
+    if(ek&&!/bundesliga/i.test(lg)){lh*=.95;la*=.95;}
+  }
+  var p1=0,pX=0,p2=0,o15=0,o25=0,u25=0,u35=0,gg=0,o15gg=0;
+  var w1o=0,w2o=0,w1u=0,w2u=0,dc1o=0,dc2o=0,dc1u=0,dc2u=0;
+  var ho05=0,ao05=0,ho15=0,ao15=0,i,j,ph,p,t;
+  for(i=0;i<=6;i++){ph=pmf(i,lh);
+    for(j=0;j<=6;j++){p=ph*pmf(j,la);t=i+j;
+      if(i>j)p1+=p;else if(i===j)pX+=p;else p2+=p;
+      if(t>=2)o15+=p;if(t>=3)o25+=p;
+      if(t<=2)u25+=p;if(t<=3)u35+=p;
+      if(i>=1&&j>=1){gg+=p;if(t>=2)o15gg+=p;}
+      if(i>j&&t>=2)w1o+=p;if(j>i&&t>=2)w2o+=p;
+      if(i>j&&t<=3)w1u+=p;if(j>i&&t<=3)w2u+=p;
+      if(i>=j&&t>=2)dc1o+=p;if(j>=i&&t>=2)dc2o+=p;
+      if(i>=j&&t<=3)dc1u+=p;if(j>=i&&t<=3)dc2u+=p;
+      if(i>=1)ho05+=p;if(j>=1)ao05+=p;
+      if(i>=2)ho15+=p;if(j>=2)ao15+=p;
+    }
+  }
+  var fh=lh>=la,gap=Math.abs(lh-la),od={};
+  ODDS.forEach(function(k){od[k[0]]=+(el(k[0]).value)||0;});
+  var ggPick=(od.oO15GG>=od.oGG&&od.oO15GG>=1.22)?
+    {lb:"O1.5 + BTTS (GG)",pr:o15gg,od:od.oO15GG,cb:1,
+     mn:z0?.62:.58,mx:.74}:
+    {lb:"BTTS (GG)",pr:gg,od:od.oGG,cb:0,
+     mn:z0?.62:.58,mx:.74};
+  var hDef=(H.b==="B1"&&!H.b2)||H.b==="B6";
+  var aDef=(A.b==="B1"&&!A.b2)||A.b==="B6";
+  var t05Ok=fh?
+    ((H.b==="B3"||H.b==="B4"||H.b==="B7"||H.b==="0B")&&!aDef):
+    ((A.b==="B3"||A.b==="B4"||A.b==="B7"||A.b==="0B")&&!hDef);
+  var cands=[
+    {lb:fh?"Home Win (1)":"Away Win (2)",pr:fh?p1:p2,
+     od:fh?od.o1:od.o2,cb:0,sd:1,mn:z0?.62:.58,mx:.82},
+    {lb:fh?"Double Chance (1X)":"Double Chance (X2)",
+     pr:fh?p1+pX:p2+pX,od:fh?od.o1X:od.oX2,
+     cb:0,mn:.62,mx:.82},
+    {lb:fh?"Win + Over 1.5":"Away Win + O1.5",pr:fh?w1o:w2o,
+     od:od.oWO15,cb:1,sd:1,mn:.58,mx:.80},
+    {lb:fh?"Win + Under 3.5":"Away Win + U3.5",pr:fh?w1u:w2u,
+     od:od.oWU35,cb:1,sd:1,mn:.58,mx:.78},
+    {lb:fh?"1X + Over 1.5":"X2 + Over 1.5",pr:fh?dc1o:dc2o,
+     od:od.oDCO15,cb:1,mn:z0?.62:.58,mx:.80},
+    {lb:fh?"1X + Under 3.5":"X2 + Under 3.5",pr:fh?dc1u:dc2u,
+     od:od.oDCU35,cb:1,mn:.60,mx:.82},
+    {lb:"Match Over 1.5",pr:o15,od:od.oO15,cb:0,
+     mn:z0?.62:.66,mx:.82},
+    {lb:"Match Over 2.5",pr:o25,od:od.oO25,cb:0,mn:.58,mx:.76},
+    {lb:"Match Under 2.5",pr:u25,od:od.oU25,cb:0,mn:.58,mx:.76},
+    {lb:"Match Under 3.5",pr:u35,od:od.oU35,cb:0,mn:.64,mx:.82},
+    {lb:fh?"Home Team O0.5":"Away Team O0.5",pr:fh?ho05:ao05,
+     od:od.oTO05,cb:0,t05:1,mn:.72,mx:.82},
+    {lb:fh?"Home Team O1.5":"Away Team O1.5",pr:fh?ho15:ao15,
+     od:od.oTO15,cb:0,mn:z0?.62:.58,mx:.78},
+    {lb:"1st Half Over 0.5",
+     pr:1-Math.exp(-(lh+la)*(ek&&!/bundesliga/i.test(lg)?.40:.45)),
+     od:od.oHTO05,cb:0,mn:.64,mx:.82},
+    ggPick
+  ];
+  var sideOk=function(pr){
+    return fh?(H.b==="B1"?1:H.b==="B2"?gap>=.65:
+      H.b==="B4"?(A.b!=="B4"&&pr>=.63&&gap>=.75&&on("tHH")):
+      H.b==="B3"?(on("tHH")&&(A.b==="B5"||A.b==="B7")&&pr>=.62):
+      H.b==="B7"?(A.b!=="B6"&&pr>=.65&&gap>=.80&&on("tHH")):
+      H.b==="B6"?(A.b==="B5"&&pr>=.64&&gap>=.75&&on("tHH")):
+      H.b==="0B"?(pr>=.62&&gap>=.70&&hL&&aL&&xi):0):
+      (A.b==="B1"?1:A.b==="B2"?on("tHA"):
+      A.b==="B4"?(H.b!=="B4"&&pr>=.63&&gap>=.75&&on("tHA")):
+      A.b==="B3"?(on("tHA")&&H.b==="B5"&&pr>=.65):
+      A.b==="B7"?(H.b!=="B6"&&pr>=.65&&gap>=.80&&on("tHA")):
+      A.b==="0B"?(pr>=.62&&gap>=.70&&hL&&aL&&xi):0);
+  };
+  var ok=cands.filter(function(c){
+    return c.od>=1.22&&c.pr>=c.mn&&c.pr<=c.mx&&
+      c.od>=(1/c.pr)*(c.cb?.97:.94)&&
+      (!c.sd||sideOk(c.pr))&&(!c.t05||t05Ok)&&
+      (!b6||!/Over 1\.5|Over 2\.5|BTTS/.test(c.lb)||H.b2||A.b2)&&
+      (b6||on("t4L")||c.lb!=="Match Under 2.5")&&
+      (!ek||/bundesliga/i.test(lg)||c.lb!=="1st Half Over 0.5");
+  }).sort(function(a,b){return(b.pr*b.od)-(a.pr*a.od);});
+  var best=ok[0]||null,rescue=0;
+  if(!best){
+    best=[
+      {lb:"Match Over 1.5",pr:o15,od:od.oO15,mn:.74,mx:.82},
+      {lb:fh?"1X + Under 3.5":"X2 + Under 3.5",
+       pr:fh?dc1u:dc2u,od:od.oDCU35,mn:.60,mx:.82},
+      {lb:fh?"Home Team O0.5":"Away Team O0.5",
+       pr:fh?ho05:ao05,od:od.oTO05,mn:.72,mx:.82,t05:1}
+    ].find(function(r){
+      return(!r.t05||t05Ok)&&r.od>=1.22&&r.pr>=r.mn&&
+        r.pr<=r.mx&&r.od>=(1/r.pr)*.94;
+    })||null;
+    if(best)rescue=1;
+  }
+  var tr=z0?(hL&&aL&&xi?3.5:2):5;
+  var pen=(ek?2:0)+(rt?3:0)+(!xi?1.5:0);
+  var rk=best?Math.min(100,Math.round(((best.pr*65)+
+    (Math.max(0,best.pr*best.od-.94)*20)+tr-pen)*10)/10):0;
+  var win=(+ko.split(":")[0]<=5)?"MIDNIGHT":"DAYTIME";
+  var db=JSON.parse(localStorage.getItem("bp_m2")||"[]");
+  var mKey=norm(H.n)+"__"+norm(A.n)+"__"+ko;
+  var idx=db.findIndex(function(x){
+    return norm(x.h)+"__"+norm(x.a)+"__"+x.ko===mKey;});
+  var rec={id:String(Date.now())+"_"+
+    Math.random().toString(36).slice(2,6),
+    fid:curFixId,h:H.n,a:A.n,
+    hb:H.b+(H.b2?"+2B":""),ab:A.b+(A.b2?"+2B":""),
+    lg:lg,ko:ko,ek:ek,win:win,lh:lh.toFixed(2),
+    la:la.toFixed(2),sc:topScores(lh,la),
+    best:best,rescue:rescue,rk:rk,st:"PEND"};
+  if(idx>=0)db[idx]=rec;else db.push(rec);
+  localStorage.setItem("bp_m2",JSON.stringify(db));
+  curFixId=null;syncWeekly();renPools();
+  if(!silent)alert(best?(rescue?"RESCUE ":"PASSED ")+
+    "("+rk+"/100): "+best.lb+" @ "+best.od.toFixed(2)+
+    " ("+(best.pr*100).toFixed(1)+"%)":
+    "Sent to Passed Pool (<58% or <1.22).");
+}
+function clrAll(){
+  localStorage.removeItem("bp_m2");
+  renPools();toast("Cleared");
+}
+function tab(id,btn){
+  document.querySelectorAll(".pnl").forEach(function(p){
+    p.classList.remove("active");
+  });
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.classList.remove("active");
+  });
+  el("p-"+id).classList.add("active");
+  btn.classList.add("active");
+  if(id==="pool")renPools();
+  if(id==="slips"){updCap();renLog();}
+  if(id==="roster")renRos();
+}
+function runCmd(){
+  var raw=el("cmdIn").value.trim().toLowerCase();
+  el("cmdIn").value="";if(!raw)return;
+  if(raw==="botd"||raw==="bet of the day"){
+    el("sMode").value="botd";
+    tab("slips",el("tb-slips"));buildSlip();return;
+  }
+  if(raw==="midnight"){
+    el("sMode").value="mid25";
+    tab("slips",el("tb-slips"));buildSlip();return;
+  }
+  if(raw==="safe 3"){
+    el("sMode").value="custom";el("cTgt").value=3;
+    tab("slips",el("tb-slips"));buildSlip();return;
+  }
+  if(raw==="combo"){
+    el("sMode").value="combo";
+    tab("slips",el("tb-slips"));buildSlip();return;
+  }
+  if(raw==="pass 1"){tab("pool",el("tb-pool"));return;}
+  var num=parseFloat(raw.replace(/^odds\s+/,""));
+  if(isFinite(num)&&num>1){
+    el("sMode").value="custom";
+    el("cTgt").value=Math.max(1.22,num);
+    tab("slips",el("tb-slips"));buildSlip();return;
+  }
+  toast("Try: botd, odds 32, midnight, safe 3, combo, pass 1");
+}
+function unlock(){
+  if(el("pinIn").value.trim()==="2560"){
+    el("pin").style.display="none";
+    el("apiKey").value=localStorage.getItem("bp_api_key")||"";
+    el("apiDate").value=td();
+    updEat();setInterval(updEat,30000);
+    renPools();renRos();updCap();renLog();
+  }else el("pinErr").textContent="Wrong PIN (2560).";
+}
+function onEv(id,ev,fn){var x=el(id);if(x)x.addEventListener(ev,fn);}
+onEv("unlockBtn","click",unlock);
+onEv("pinIn","keydown",function(e){if(e.key==="Enter")unlock();});
+onEv("cmdBtn","click",runCmd);
+onEv("cmdIn","keydown",function(e){if(e.key==="Enter")runCmd();});
+document.querySelectorAll(".tab").forEach(function(b){
+  b.addEventListener("click",function(){tab(b.dataset.tab,b);});
+});
+onEv("apiKey","change",function(e){
+  localStorage.setItem("bp_api_key",e.target.value.trim());
+});
+onEv("fetchBtn","click",fetchDay);
+onEv("scanBtn","click",autoScan);
+onEv("ocrBtn","click",function(){
+  if(el("ocrFile"))el("ocrFile").click();
+});
+onEv("ocrFile","change",function(e){
+  scanShot(e.target.files[0]);e.target.value="";
+});
+onEv("pasteBtn","click",parsePaste);
+onEv("clrPasteBtn","click",function(){
+  el("qpIn").value="";if(el("ocrRes"))el("ocrRes").textContent="";
+});
+onEv("hTm","input",prev);
+onEv("aTm","input",prev);
+document.querySelectorAll(".tog").forEach(function(b){
+  b.addEventListener("click",function(){b.classList.toggle("on");});
+});
+onEv("evalBtn","click",function(){evalMatch(false);});
+onEv("upBtn","click",function(){
+  upcomingOnly=!upcomingOnly;
+  el("upBtn").textContent="⏱️ Up: "+(upcomingOnly?"ON":"OFF");
+  renPools();
+});
+onEv("gradeBtn","click",gradeFT);
+onEv("clrPoolBtn","click",clrAll);
+onEv("clrWkBtn","click",function(){
+  localStorage.removeItem("bp_wk2");renPools();
+  toast("Weekly 55 reset");
+});
+onEv("buildBtn","click",buildSlip);
+onEv("botdQuickBtn","click",function(){
+  el("sMode").value="botd";buildSlip();
+});
+onEv("clrSetBtn","click",function(){
+  var kept=JSON.parse(localStorage.getItem("bp_log2")||"[]")
+    .filter(function(x){return x.res==="PEND";});
+  localStorage.setItem("bp_log2",JSON.stringify(kept));
+  renLog();toast("Cleared settled slips");
+});
+onEv("bFil","change",renRos);
+onEv("rSch","input",renRos);
+onEv("expBtn","click",bak);
+onEv("impBtn","click",function(){
+  if(el("impFile"))el("impFile").click();
+});
+onEv("impFile","change",function(e){
+  resBak(e.target.files[0]);e.target.value="";
+});
+onEv("rstCapBtn","click",rstCap);
+function eatDow(){
+  var w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  var s=new Intl.DateTimeFormat("en-US",
+    {timeZone:"Africa/Kampala",weekday:"short"}).format(new Date());
+  var i=w.indexOf(s);return i<0?3:i;
+}
+function wkId(){
+  var d=new Date(td()+"T12:00:00Z");
+  var diff=(d.getUTCDay()+2)%7;
+  d.setUTCDate(d.getUTCDate()-diff);
+  return d.toISOString().slice(0,10);
+}
+function syncWeekly(){
+  var wid=wkId();
+  var store=JSON.parse(localStorage.getItem("bp_wk2")||"{}");
+  if(store.wid!==wid)store={wid:wid,items:[]};
+  var db=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+    .filter(function(m){return m.best;})
+    .sort(function(a,b){return b.rk-a.rk;});
+  if(!db.length){
+    localStorage.setItem("bp_wk2",JSON.stringify(store));return;
+  }
+  var dow=eatDow(),isPeak=(dow===5||dow===6||dow===0);
+  var isStd=(dow===1||dow===3||dow===4);
+  var floor=isPeak?55:(isStd?60:68);
+  var maxD=isPeak?10:(isStd?5:2),maxN=isPeak?4:(isStd?3:1);
+  var today=td();
+  var others=store.items.filter(function(x){return x.dt!==today;});
+  var dayRem=Math.max(0,35-others.filter(function(x){
+    return x.win==="DAYTIME";}).length);
+  var midRem=Math.max(0,20-others.filter(function(x){
+    return x.win==="MIDNIGHT";}).length);
+  var elig=db.filter(function(m){return m.rk>=floor;});
+  var tDay=elig.filter(function(m){return m.win==="DAYTIME";})
+    .slice(0,Math.min(maxD,dayRem));
+  var tMid=elig.filter(function(m){return m.win==="MIDNIGHT";})
+    .slice(0,Math.min(maxN,midRem));
+  var picked=tDay.concat(tMid).map(function(m,i){
+    return Object.assign({},m,{dt:today,botd:i===0?1:0});});
+  store.items=others.concat(picked);
+  localStorage.setItem("bp_wk2",JSON.stringify(store));
+}
+function gradeFT(){
+  var d=el("apiDate").value||td();
+  apiGet("/fixtures?date="+d+"&timezone=Africa/Kampala")
+    .then(function(res){
+      var map={};
+      res.filter(function(x){return x.fixture.status.short==="FT";})
+        .forEach(function(x){map[x.fixture.id]=x.goals;});
+      var db=JSON.parse(localStorage.getItem("bp_m2")||"[]");
+      db.forEach(function(m){
+        var g=map[m.fid];if(!g||!m.best)return;
+        var h=g.home,a=g.away,t=h+a,lb=m.best.lb;
+        var w=lb==="Home Win (1)"?h>a:
+          lb==="Away Win (2)"?a>h:
+          lb==="Double Chance (1X)"?h>=a:
+          lb==="Double Chance (X2)"?a>=h:
+          lb==="Match Over 1.5"?t>=2:
+          lb==="Match Over 2.5"?t>=3:
+          lb==="Match Under 2.5"?t<=2:
+          lb==="Match Under 3.5"?t<=3:
+          lb==="BTTS (GG)"?h>=1&&a>=1:
+          lb==="O1.5 + BTTS (GG)"?h>=1&&a>=1&&t>=2:
+          lb==="Win + Over 1.5"?h>a&&t>=2:
+          lb==="Away Win + O1.5"?a>h&&t>=2:
+          lb==="Win + Under 3.5"?h>a&&t<=3:
+          lb==="Away Win + U3.5"?a>h&&t<=3:
+          lb==="1X + Over 1.5"?h>=a&&t>=2:
+          lb==="X2 + Over 1.5"?a>=h&&t>=2:
+          lb==="1X + Under 3.5"?h>=a&&t<=3:
+          lb==="X2 + Under 3.5"?a>=h&&t<=3:
+          lb==="Home Team O1.5"?h>=2:
+          lb==="Away Team O1.5"?a>=2:
+          lb==="Home Team O0.5"?h>=1:
+          lb==="Away Team O0.5"?a>=1:0;
+        m.st=(w?"WON":"LOST")+" ("+h+"-"+a+")";
+      });
+      localStorage.setItem("bp_m2",JSON.stringify(db));
+      syncWeekly();renPools();toast("FT Graded");
+    }).catch(function(e){alert(e.message);});
+}
+function renPools(){
+  syncWeekly();
+  var db=JSON.parse(localStorage.getItem("bp_m2")||"[]");
+  var selAll=db.filter(function(m){return m.best;})
+    .sort(function(a,b){return b.rk-a.rk;});
+  var sel=selAll.filter(function(m){
+    return!upcomingOnly||isUp(m.ko);});
+  var pas=db.filter(function(m){return!m.best;});
+  var wk=JSON.parse(localStorage.getItem("bp_wk2")||"{}")
+    .items||[];
+  el("cSel").textContent=selAll.length;
+  el("cDay").textContent=wk.filter(function(m){
+    return m.win==="DAYTIME";}).length+"/35";
+  el("cMid").textContent=wk.filter(function(m){
+    return m.win==="MIDNIGHT";}).length+"/20";
+  el("selList").innerHTML=sel.length?sel.map(function(m,idx){
+    var tag=idx===0&&!m.sp?
+      '<span class="bdg" style="background:#36250c;'+
+      'color:var(--a)">⭐ BET OF DAY</span>':"";
+    return '<div class="item"><div class="top"><div>'+
+      '<div class="tm">'+tag+m.h+' vs '+m.a+
+      ' <span style="font-size:10px;color:var(--a)">'+
+      (m.st!=="PEND"?m.st:"")+'</span></div>'+
+      '<div class="mt"><span class="bdg '+
+      (m.hb.indexOf("0B")===0?"b0":"b1")+'">'+m.hb+'</span>'+
+      '<span class="bdg '+(m.ab.indexOf("0B")===0?"b0":"b1")+
+      '">'+m.ab+'</span>'+m.lg+' · '+m.ko+' ('+m.win+') · λ '+
+      m.lh+'-'+m.la+'</div><div class="mt" style="color:#cbd5e1">'+
+      (m.sc||"")+'</div></div><b style="color:var(--g)">'+m.rk+
+      '</b></div><div class="pk" style="'+
+      (m.rescue?"border-left-color:var(--a)":"")+'"><span><b>'+
+      (m.rescue?"[Rescue] ":"")+m.best.lb+'</b> ('+
+      (m.best.pr*100).toFixed(1)+'%)</span><b style="color:var(--gr)">@'+
+      m.best.od.toFixed(2)+'</b></div></div>';
+  }).join(""):"No qualifying matches.";
+  el("wkList").innerHTML=wk.length?wk.slice()
+    .sort(function(a,b){return b.rk-a.rk;}).map(function(m){
+      return '<div class="item"><div class="top"><b>'+
+        (m.botd?"⭐ ":"")+m.h+' vs '+m.a+
+        '</b><b style="color:var(--g)">'+m.rk+'</b></div>'+
+        '<div class="mt">'+m.dt+' · '+m.win+' · '+m.best.lb+
+        ' @'+m.best.od.toFixed(2)+'</div></div>';
+    }).join(""):"No matches promoted to Weekly 55 yet.";
+  el("pasList").innerHTML=pas.length?pas.map(function(m){
+    return '<div class="item"><div class="tm">'+m.h+' ('+m.hb+
+      ') vs '+m.a+' ('+m.ab+')</div><div class="mt">'+m.lg+
+      ' · '+m.ko+' · λ '+m.lh+'-'+m.la+' · Filtered</div></div>';
+  }).join(""):"None.";
+}
+function td(){return eatNow().date;}
+function getCap(){
+  return(JSON.parse(localStorage.getItem("bp_c2")||"{}")[td()])||0;
+}
+function updCap(){
+  el("capTxt").textContent=getCap()+"/3 slips today";updEat();
+}
+function rstCap(){
+  var c=JSON.parse(localStorage.getItem("bp_c2")||"{}");
+  c[td()]=0;localStorage.setItem("bp_c2",JSON.stringify(c));
+  updCap();toast("3-Slip cap reset");
+}
+function dayBotdTgt(){
+  var d=eatDow();
+  return(d===5||d===6||d===0)?3.00:(d===2?1.50:2.00);
+}
+function buildSlip(){
+  if(getCap()>=3){alert("Daily 3-Slip Cap reached!");return;}
+  var md=el("sMode").value,stk=+(el("stk").value)||10000;
+  var tgt=md==="safe7"?7:md==="mid25"?2.5:
+    md==="botd"?dayBotdTgt():(+(el("cTgt").value)||7);
+  if(md==="botd")el("cTgt").value=tgt.toFixed(2);
+  var pool=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+    .filter(function(m){
+      return m.best&&(!upcomingOnly||isUp(m.ko))&&
+        (md!=="mid25"||m.win==="MIDNIGHT")&&
+        (md!=="combo"||m.best.cb);
+    }).sort(function(a,b){return b.rk-a.rk;});
+  if(md==="botd"){
+    var f1=pool.find(function(m){return!m.sp&&m.best.od>=1.45;});
+    if(f1)pool=[f1].concat(pool.filter(function(x){
+      return x.id!==f1.id;}));
+  }
+  var kept=((curSlip&&curSlip.legs)||[]).filter(function(l){
+    return pinnedIds[String(l.id)];});
+  var legs=kept.slice(),used={},lgC={},ekC=0,spC=0,tot=1;
+  legs.forEach(function(m){
+    used[String(m.id)]=1;var k=norm(m.lg);
+    lgC[k]=(lgC[k]||0)+1;if(m.ek)ekC++;if(m.sp)spC++;
+    tot*=m.best.od;
+  });
+  var maxL=md==="safe7"?6:
+    (md==="botd"?(tgt>=2.8?3:(tgt>=1.9?2:1)):12);
+  for(var i=0;i<pool.length;i++){
+    var m=pool[i];if(used[String(m.id)])continue;
+    if(legs.length>=maxL)break;
+    if(tot>=tgt&&(md!=="safe7"||legs.length>=4))break;
+    var k=norm(m.lg);
+    if((lgC[k]||0)>=2||(m.ek&&ekC>=1)||(m.sp&&spC>=1))continue;
+    legs.push(m);used[String(m.id)]=1;
+    lgC[k]=(lgC[k]||0)+1;if(m.ek)ekC++;if(m.sp)spC++;
+    tot*=m.best.od;
+  }
+  if(!legs.length){
+    el("sOut").innerHTML='<div class="slip" style="color:var(--a)">'+
+      'No matching legs yet.</div>';return;
+  }
+  legs.sort(function(a,b){return a.ko.localeCompare(b.ko);});
+  curSlip={md:md,stk:stk,legs:legs};renderSlip();
+}
+function renderSlip(){
+  if(!curSlip||!curSlip.legs||!curSlip.legs.length){
+    el("sOut").innerHTML="";return;
+  }
+  var stk=curSlip.stk,legs=curSlip.legs;
+  var tot=legs.reduce(function(a,l){return a*l.best.od;},1);
+  var gr=stk*tot,wht=Math.max(0,gr-stk)*.15,net=gr-wht;
+  var rows=legs.map(function(l,i){
+    var p=!!pinnedIds[String(l.id)];
+    return '<div class="leg '+(p?"pinned":"")+'"><div><div>'+
+      (i+1)+'. '+l.h+' vs '+l.a+' — <b>'+l.best.lb+
+      '</b></div><div class="mt">'+l.ko+' EAT · '+l.lg+
+      ' · <b style="color:var(--gr)">@'+l.best.od.toFixed(2)+
+      '</b></div></div><div style="display:flex;gap:3px">'+
+      '<button type="button" class="bsec bsm" data-act="pin" '+
+      'data-id="'+l.id+'">'+(p?"📌✓":"📌")+'</button>'+
+      '<button type="button" class="bsec bsm" data-act="swap" '+
+      'data-idx="'+i+'">🔄</button>'+
+      '<button type="button" class="bsec bsm bdng" data-act="rm" '+
+      'data-idx="'+i+'">✕</button></div></div>';
+  }).join("");
+  el("sOut").innerHTML='<div class="slip"><div style="'+
+    'display:flex;justify-content:space-between;margin-bottom:4px;'+
+    'font-size:11px"><b style="color:var(--g)">'+
+    (curSlip.md==="botd"?"⭐ BET OF DAY":"betPawa SLIP")+
+    ' ('+legs.length+' Legs)</b><b>Odds: '+tot.toFixed(2)+
+    '</b></div>'+rows+'<div style="margin-top:5px;padding-top:5px;'+
+    'border-top:1px solid var(--bd);font-size:11px">Stake: <b>UGX '+
+    stk.toLocaleString()+'</b> · Gross: <b>UGX '+
+    Math.round(gr).toLocaleString()+'</b><div style="color:var(--a)">'+
+    '15% WHT: <b>-UGX '+Math.round(wht).toLocaleString()+
+    '</b></div><div style="color:var(--gr);font-size:12px">'+
+    'Net Payout: <b>UGX '+Math.round(net).toLocaleString()+
+    '</b></div></div><button type="button" class="bsec bsm" '+
+    'style="width:100%;margin-top:6px" id="addPickBtn">'+
+    '+ Add Leg Manually</button><div id="pickBox"></div>'+
+    '<div class="g3" style="margin-top:6px">'+
+    '<button type="button" class="bsec bsm" id="cpBtn">📋 Copy</button>'+
+    '<button type="button" class="bsec bsm" id="pwBtn">⚡ betPawa</button>'+
+    '<button type="button" class="btn bsm" id="lkBtn">🔒 Lock ('+
+    getCap()+'/3)</button></div></div>';
+  el("sOut").querySelectorAll("[data-act]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var act=btn.dataset.act;
+      if(act==="pin")pinLeg(btn.dataset.id);
+      else if(act==="swap")swapLeg(+btn.dataset.idx);
+      else if(act==="rm")rmLeg(+btn.dataset.idx);
+    });
+  });
+  el("addPickBtn").addEventListener("click",openPicker);
+  el("cpBtn").addEventListener("click",function(){
+    copyTxt(slipText());});
+  el("pwBtn").addEventListener("click",function(){
+    copyTxt(slipText());
+    window.open("https://betpawa.ug","_blank","noopener,noreferrer");
+  });
+  el("lkBtn").addEventListener("click",lockSlip);
+}
+function openPicker(){
+  var used={};
+  ((curSlip&&curSlip.legs)||[]).forEach(function(l){
+    used[String(l.id)]=1;});
+  var cands=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+    .filter(function(m){return m.best&&!used[String(m.id)];})
+    .sort(function(a,b){return b.rk-a.rk;}).slice(0,8);
+  var box=el("pickBox");
+  if(!cands.length){
+    box.innerHTML='<div class="mt">No extra legs.</div>';return;
+  }
+  box.innerHTML='<div class="card" style="margin-top:5px">'+
+    cands.map(function(c){
+      return '<div class="leg"><span>'+c.h+' vs '+c.a+' ('+
+        c.best.lb+' @'+c.best.od.toFixed(2)+')</span>'+
+        '<button type="button" class="bsec bsm" data-add="'+
+        c.id+'">+ Add</button></div>';
+    }).join("")+'</div>';
+  box.querySelectorAll("[data-add]").forEach(function(b){
+    b.addEventListener("click",function(){
+      addLeg(b.dataset.add);openPicker();});
+  });
+}
+function addLeg(id){
+  var m=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+    .find(function(x){return String(x.id)===String(id);});
+  if(!m)return;
+  if(!curSlip)curSlip={md:"custom",
+    stk:+(el("stk").value)||10000,legs:[]};
+  curSlip.legs.push(m);
+  curSlip.legs.sort(function(a,b){return a.ko.localeCompare(b.ko);});
+  renderSlip();toast("Added "+m.h+" vs "+m.a);
+}
+function pinLeg(id){
+  var k=String(id);
+  if(pinnedIds[k]){delete pinnedIds[k];toast("Unpinned");}
+  else{pinnedIds[k]=1;toast("Pinned");}
+  renderSlip();
+}
+function swapLeg(idx){
+  if(!curSlip)return;var cur=curSlip.legs[idx];
+  if(pinnedIds[String(cur.id)]){toast("Unpin first");return;}
+  var used={};
+  curSlip.legs.forEach(function(l){used[String(l.id)]=1;});
+  var pool=JSON.parse(localStorage.getItem("bp_m2")||"[]")
+    .filter(function(m){return m.best&&!used[String(m.id)];})
+    .sort(function(a,b){return b.rk-a.rk;});
+  if(!pool.length){toast("No replacement");return;}
+  curSlip.legs[idx]=pool[0];
+  curSlip.legs.sort(function(a,b){return a.ko.localeCompare(b.ko);});
+  renderSlip();toast("Swapped: "+pool[0].h+" vs "+pool[0].a);
+}
+function rmLeg(idx){
+  if(!curSlip)return;curSlip.legs.splice(idx,1);
+  renderSlip();toast("Removed");
+}
+function slipText(){
+  if(!curSlip||!curSlip.legs||!curSlip.legs.length)return"";
+  var tot=curSlip.legs.reduce(function(a,l){return a*l.best.od;},1);
+  var gr=curSlip.stk*tot,wht=Math.max(0,gr-curSlip.stk)*.15,net=gr-wht;
+  var lines=["betPawa Pure-% Slip ("+curSlip.legs.length+
+    " Legs) | Odds: "+tot.toFixed(2)];
+  curSlip.legs.forEach(function(l,i){
+    lines.push((i+1)+". ["+l.ko+"] "+l.h+" vs "+l.a+
+      " — "+l.best.lb+" @ "+l.best.od.toFixed(2));
+  });
+  lines.push("Stake: UGX "+curSlip.stk.toLocaleString()+
+    " | Gross: UGX "+Math.round(gr).toLocaleString()+
+    " | 15% WHT: -UGX "+Math.round(wht).toLocaleString()+
+    " | Net: UGX "+Math.round(net).toLocaleString());
+  return lines.join("\n");
+}
+function lockSlip(){
+  if(!curSlip||!curSlip.legs||!curSlip.legs.length)return;
+  if(getCap()>=3){alert("Daily 3-Slip Cap reached!");return;}
+  var c=JSON.parse(localStorage.getItem("bp_c2")||"{}");
+  c[td()]=(c[td()]||0)+1;
+  localStorage.setItem("bp_c2",JSON.stringify(c));
+  var tot=curSlip.legs.reduce(function(a,l){return a*l.best.od;},1);
+  var gr=curSlip.stk*tot;
+  var net=Math.round(gr-Math.max(0,gr-curSlip.stk)*.15);
+  var item={id:Date.now(),wid:wkId(),date:td(),time:eatNow().time,
+    stk:curSlip.stk,odds:tot.toFixed(2),net:net,
+    teams:curSlip.legs.map(function(l){
+      return l.h+" vs "+l.a;}).join(" · "),res:"PEND"};
+  var logs=JSON.parse(localStorage.getItem("bp_log2")||"[]");
+  logs.push(item);localStorage.setItem("bp_log2",JSON.stringify(logs));
+  if(curSlip.md==="botd"){
+    var bAll=JSON.parse(localStorage.getItem("bp_botd2")||"[]")
+      .filter(function(x){return x.wid===wkId()&&x.date!==td();});
+    bAll.push(item);
+    localStorage.setItem("bp_botd2",JSON.stringify(bAll));
+  }
+  updCap();renLog();copyTxt(slipText());
+  toast("Slip locked ("+getCap()+"/3 today)");
+}
+function renLog(){
+  var logs=JSON.parse(localStorage.getItem("bp_log2")||"[]")
+    .filter(function(x){return x.date===td();});
+  var box=el("logList");
+  box.innerHTML=logs.length?logs.map(function(s,i){
+    var col=s.res==="WON"?"var(--gr)":
+      s.res==="LOST"?"var(--r)":"var(--g)";
+    return '<div class="item"><div class="top"><b>Slip #'+(i+1)+
+      ' ('+s.time+') · @'+s.odds+'</b><b style="color:'+col+'">'+
+      s.res+' · Net UGX '+s.net.toLocaleString()+'</b></div>'+
+      '<div class="mt">'+s.teams+'</div><div style="display:flex;'+
+      'gap:4px;margin-top:4px"><button type="button" '+
+      'class="bsec bsm" data-set="WON" data-id="'+s.id+'">'+
+      '✅ Won</button><button type="button" class="bsec bsm bdng" '+
+      'data-set="LOST" data-id="'+s.id+'">❌ Lost</button></div></div>';
+  }).join(""):"No locked slips today.";
+  box.querySelectorAll("[data-set]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var all=JSON.parse(localStorage.getItem("bp_log2")||"[]");
+      var bAll=JSON.parse(localStorage.getItem("bp_botd2")||"[]");
+      var it=all.find(function(x){
+        return String(x.id)===String(b.dataset.id);});
+      if(it)it.res=b.dataset.set;
+      var bi=bAll.find(function(x){
+        return String(x.id)===String(b.dataset.id);});
+      if(bi)bi.res=b.dataset.set;
+      localStorage.setItem("bp_log2",JSON.stringify(all));
+      localStorage.setItem("bp_botd2",JSON.stringify(bAll));
+      renLog();toast("Slip marked "+b.dataset.set);
+    });
+  });
+  var bList=JSON.parse(localStorage.getItem("bp_botd2")||"[]")
+    .filter(function(x){return x.wid===wkId();});
+  el("botdList").innerHTML=bList.length?bList.map(function(s){
+    var col=s.res==="WON"?"var(--gr)":
+      s.res==="LOST"?"var(--r)":"var(--a)";
+    return '<div class="item"><div class="top"><b>⭐ '+s.date+
+      ' · @'+s.odds+'</b><b style="color:'+col+'">'+s.res+
+      ' · Net UGX '+s.net.toLocaleString()+'</b></div>'+
+      '<div class="mt">'+s.teams+'</div></div>';
+  }).join(""):"No Bet of the Day saved yet.";
+}
+function renRos(){
+  var b=el("bFil").value,q=norm(el("rSch").value);
+  var it=ROSTER[b].filter(function(c){
+    return!q||norm(c).indexOf(q)>=0;});
+  el("rSt").textContent=b+": "+it.length+"/"+ROSTER[b].length+
+    " · Total: 560 Pure-% Clubs (B8 Excluded)";
+  el("rLst").innerHTML=it.map(function(c,i){
+    return "<div>"+(i+1)+". <b>"+c+"</b>"+
+      (b==="B1"&&LEAKY[norm(c)]?' <span class="bdg">2B:B2</span>':"")+
+      "</div>";
+  }).join("");
+}
+function bak(){
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({
+    v:"File-2-v2.6-Final",
+    k:localStorage.getItem("bp_api_key")||"",
+    m:JSON.parse(localStorage.getItem("bp_m2")||"[]"),
+    wk:JSON.parse(localStorage.getItem("bp_wk2")||"{}"),
+    botd:JSON.parse(localStorage.getItem("bp_botd2")||"[]"),
+    c:JSON.parse(localStorage.getItem("bp_c2")||"{}"),
+    l:JSON.parse(localStorage.getItem("bp_log2")||"[]")
+  })],{type:"application/json"}));
+  a.download="betpawa-pure-pct-560-"+td()+".json";
+  a.click();toast("Backup exported");
+}
+var _origEval=evalMatch;
+evalMatch=function(silent){
+  var hr=el("hTm").value.trim(),ar=el("aTm").value.trim();
+  if(!hr||!ar){if(!silent)alert("Enter Home and Away teams.");return;}
+  var lg=(el("lg").value||"General").trim();
+  var H=det(hr,lg),A=det(ar,lg),ko=el("ko").value||"18:00";
+  var hL=l5(el("hL5").value),aL=l5(el("aL5").value);
+  var rt=on("tRt"),xi=on("tXI");
+  var kp=ko.split(":");
+  var mTo=((+kp[0])*60+(+(kp[1]||0)))-eatNow().mins;
+  var one0B=(H.b==="0B")!==(A.b==="0B");
+  var both0B=(H.b==="0B"&&A.b==="0B");
+  var topYW=/wsl|women|liga f|frauen|feminine|nwsl|youth|primavera|u21|u20|u19/i.test(lg);
+  var badLg=/friendly|friendlies|3\. liga|regionalliga|serie d|tercera|amateur/i.test(lg);
+  if(badLg&&H.b!=="B1"&&H.b!=="B2"&&A.b!=="B1"&&A.b!=="B2"){
+    if(!silent)alert("Blocked: Amateur/Friendly.");
+    return;
+  }
+  if(one0B&&(!hL||!aL||rt||(mTo>=0&&mTo<=60&&!xi))){
+    if(!silent)alert("Blocked 0B Gate.");
+    return;
+  }
+
+  _origEval(silent);
+  var db=JSON.parse(localStorage.getItem("bp_m2")||"[]");
+  var mKey=norm(H.n)+"__"+norm(A.n)+"__"+ko;
+  var last=db.find(function(x){
+    return norm(x.h)+"__"+norm(x.a)+"__"+x.ko===mKey;
+  });
+  if(!last||!last.best)return;
+  if((H.iso||A.iso)&&/Win \(1\)|Win \(2\)|Win \+/.test(last.best.lb)){
+    last.best=null;last.rk=0;
+  }
+  if(last.best&&A.b==="0B"&&H.b!=="0B"&&/Away Win/.test(last.best.lb)){
+    last.best=null;last.rk=0;
+  }
+  if(last.best&&both0B&&!topYW){
+    last.rk=Math.min(last.rk,62);last.sp="0B_CAP";
+  }
+  localStorage.setItem("bp_m2",JSON.stringify(db));
+  syncWeekly();renPools();
+};
+function isCold(){
+  var b=JSON.parse(localStorage.getItem("bp_botd2")||"[]")
+    .filter(function(x){return x.wid===wkId()&&x.res!=="PEND";});
+  var w=b.filter(function(x){return x.res==="WON";}).length;
+  return b.length>=4&&w<=2;
+}
+dayBotdTgt=function(){
+  if(isCold())return 1.65;
+  var d=eatDow();
+  if(d===5||d===6||d===0)return 3.00;
+  return d===2?1.50:2.00;
+};
+
+})();
+</script>
+</body>
+</html>
